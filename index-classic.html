@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aurelia Resort &amp; Spa — A Sanctuary of Timeless Luxury</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0B3B2E;
+    --forest:#06261E;
+    --ivory:#F6EFDF;
+    --gold:#E6CB8B;
+    --gold-deep:#B8903F;
+    --ivory-dim:#EFE6D2;
+    --text-dark:#22312B;
+    --text-muted:#6B7468;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    color:var(--text-dark);
+    background:var(--ivory);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--forest)}
+
+  /* ---------- NAVBAR ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.6rem 5vw;
+    transition:background .5s ease, padding .5s ease, box-shadow .5s ease;
+  }
+  nav.scrolled{
+    background:rgba(6,38,30,.92);
+    backdrop-filter:blur(14px);
+    padding:1rem 5vw;
+    box-shadow:0 1px 0 rgba(230,203,139,.15);
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.6rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);text-decoration:none;
+  }
+  .logo span{color:var(--ivory)}
+  .nav-links{display:flex;gap:2.4rem;list-style:none}
+  .nav-links a{
+    color:rgba(246,239,223,.82);text-decoration:none;
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:300;
+    position:relative;padding:.4rem 0;transition:color .3s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;height:1px;width:0;
+    background:linear-gradient(90deg,var(--gold),var(--gold-deep));
+    transition:width .4s ease;
+  }
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{
+    font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--forest);text-decoration:none;font-weight:400;
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+    padding:.85rem 1.9rem;border-radius:2px;
+    box-shadow:0 4px 18px rgba(184,144,63,.35);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(184,144,63,.5)}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:.4rem}
+  .burger span{display:block;width:26px;height:1.5px;background:var(--gold);margin:6px 0;transition:.4s}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;height:100vh;min-height:640px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    overflow:hidden;
+  }
+  .hero video{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;z-index:0;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;z-index:1;
+    background:
+      linear-gradient(to bottom, rgba(6,38,30,.55) 0%, rgba(6,38,30,.15) 40%, rgba(6,38,30,.72) 100%),
+      radial-gradient(ellipse at center, rgba(6,38,30,.25) 0%, rgba(6,38,30,.55) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:0 6vw;max-width:1100px}
+  .hero .eyebrow{
+    color:var(--gold);letter-spacing:.5em;text-transform:uppercase;
+    font-size:.75rem;font-weight:300;margin-bottom:1.6rem;
+    animation:fadeUp 1.2s .3s ease both;
+  }
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;color:var(--gold);
+    font-size:clamp(2.8rem,7vw,6rem);
+    line-height:1.08;letter-spacing:.04em;
+    text-shadow:0 4px 40px rgba(0,0,0,.45);
+    animation:fadeUp 1.2s .55s ease both;
+  }
+  .hero h1 em{font-style:italic;font-weight:400}
+  .hero .sub{
+    margin-top:1.6rem;color:rgba(246,239,223,.85);
+    font-size:.95rem;letter-spacing:.32em;text-transform:uppercase;font-weight:300;
+    animation:fadeUp 1.2s .8s ease both;
+  }
+  .hero .scroll-hint{
+    position:absolute;bottom:2.4rem;left:50%;transform:translateX(-50%);
+    z-index:2;color:var(--gold);font-size:.65rem;letter-spacing:.4em;
+    text-transform:uppercase;animation:fadeUp 1.2s 1.2s ease both;
+  }
+  .hero .scroll-hint::after{
+    content:'';display:block;width:1px;height:56px;margin:1rem auto 0;
+    background:linear-gradient(to bottom,var(--gold),transparent);
+    animation:drip 2.2s ease-in-out infinite;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- GENERIC ---------- */
+  .section{padding:9rem 6vw}
+  .section-dark{background:var(--forest);color:var(--ivory)}
+  .center{text-align:center}
+  .eyebrow{
+    color:var(--gold-deep);letter-spacing:.5em;text-transform:uppercase;
+    font-size:.72rem;font-weight:400;margin-bottom:1.4rem;
+    display:block;
+  }
+  .section-dark .eyebrow{color:var(--gold)}
+  h2{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;font-size:clamp(2.2rem,4.5vw,3.6rem);
+    line-height:1.15;letter-spacing:.03em;
+  }
+  .section-dark h2{color:var(--gold)}
+  .lead{
+    max-width:640px;margin:1.6rem auto 0;color:var(--text-muted);
+    font-size:1.02rem;line-height:1.9;letter-spacing:.03em;
+  }
+  .section-dark .lead{color:rgba(246,239,223,.72)}
+  .rule{
+    width:70px;height:1px;margin:1.8rem auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold-deep),transparent);
+  }
+  .section-dark .rule{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(46px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,.8,.3,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}.reveal-d3{transition-delay:.36s}
+
+  /* ---------- WELCOME ---------- */
+  .welcome{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+  .welcome .img-wrap{
+    position:relative;
+  }
+  .welcome img{
+    width:100%;height:560px;object-fit:cover;border-radius:2px;
+    box-shadow:0 30px 60px -20px rgba(6,38,30,.35);
+  }
+  .welcome .img-wrap::before{
+    content:'';position:absolute;inset:-18px auto auto -18px;
+    width:100%;height:100%;border:1px solid var(--gold-deep);z-index:-1;
+  }
+  .welcome .img-wrap small{
+    position:absolute;bottom:-1.1rem;right:-1rem;
+    background:var(--forest);color:var(--gold);
+    font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
+    padding:.8rem 1.4rem;
+  }
+  .welcome h2{margin-bottom:1.4rem;text-align:left}
+  .welcome .lead{text-align:left;margin-left:0}
+  .welcome .rule{margin-left:0}
+  .btn{
+    display:inline-block;margin-top:2.2rem;text-decoration:none;
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;
+    color:var(--forest);padding:1rem 2.4rem;border-radius:2px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+    box-shadow:0 6px 22px rgba(184,144,63,.4);
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(184,144,63,.55)}
+
+  /* ---------- STORY / SCROLL IMAGES ---------- */
+  .story{background:var(--forest);color:var(--ivory);position:relative}
+  .story::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 80% 20%,rgba(11,59,46,.6),transparent 60%);
+  }
+  .story .section-inner{position:relative}
+  .story h2{max-width:820px}
+  .story .lead{max-width:560px}
+
+  .gallery{margin-top:6rem;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+  .gallery figure{position:relative}
+  .gallery figure:nth-child(2){margin-top:7rem}
+  .gallery img{
+    width:100%;height:520px;object-fit:cover;border-radius:2px;
+    filter:saturate(.92) contrast(1.02);
+    transition:transform 1s cubic-bezier(.22,.8,.3,1), filter 1s ease;
+  }
+  .gallery figure:hover img{transform:scale(1.02);filter:saturate(1) contrast(1.05)}
+  .gallery figcaption{
+    margin-top:1.1rem;display:flex;align-items:center;gap:1rem;
+    color:rgba(246,239,223,.6);font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;
+  }
+  .gallery figcaption::before{content:'';width:34px;height:1px;background:var(--gold)}
+  .gallery .img-num{
+    position:absolute;top:-1.4rem;left:0;color:var(--gold);
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;
+  }
+  .gallery figure:nth-child(2) .img-num{top:auto;bottom:-1.6rem}
+
+  /* ---------- AMENITIES ---------- */
+  .amenities{background:var(--ivory)}
+  .amenity-grid{
+    margin-top:4.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem;
+  }
+  .amenity{
+    text-align:center;padding:2.4rem 1.2rem;
+    border:1px solid rgba(184,144,63,.25);border-radius:2px;
+    background:rgba(246,239,223,.6);
+    transition:transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+  }
+  .amenity:hover{transform:translateY(-8px);border-color:var(--gold-deep);box-shadow:0 20px 40px -18px rgba(6,38,30,.25)}
+  .amenity .icon{
+    width:44px;height:44px;margin:0 auto 1.4rem;color:var(--gold-deep);
+  }
+  .amenity h3{
+    font-family:'Cormorant Garamond',serif;font-weight:400;
+    font-size:1.3rem;color:var(--emerald);margin-bottom:.6rem;letter-spacing:.05em;
+  }
+  .amenity p{font-size:.82rem;color:var(--text-muted);line-height:1.8;letter-spacing:.04em}
+
+  /* ---------- QUOTE BAND ---------- */
+  .quote{
+    background:linear-gradient(135deg,var(--emerald),var(--forest));
+    color:var(--ivory);text-align:center;padding:8rem 6vw;position:relative;overflow:hidden;
+  }
+  .quote::before{
+    content:'“';position:absolute;top:-2rem;left:50%;transform:translateX(-50%);
+    font-family:'Cormorant Garamond',serif;font-size:22rem;line-height:1;
+    color:rgba(230,203,139,.07);pointer-events:none;
+  }
+  .quote blockquote{
+    position:relative;font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-weight:300;font-size:clamp(1.6rem,3.4vw,2.6rem);
+    color:var(--gold);line-height:1.4;max-width:860px;margin:0 auto;
+  }
+  .quote cite{
+    display:block;margin-top:2.2rem;font-style:normal;
+    font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(246,239,223,.7);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--forest);color:rgba(246,239,223,.7);padding:5rem 6vw 2.5rem}
+  .footer-grid{
+    display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+    padding-bottom:3rem;border-bottom:1px solid rgba(230,203,139,.15);
+  }
+  .footer-grid h4{
+    font-family:'Cormorant Garamond',serif;color:var(--gold);
+    font-weight:400;font-size:1.15rem;margin-bottom:1.2rem;letter-spacing:.08em;
+  }
+  .footer-grid p{font-size:.85rem;line-height:1.9;max-width:320px}
+  .footer-grid ul{list-style:none}
+  .footer-grid li{margin-bottom:.7rem}
+  .footer-grid a{
+    color:rgba(246,239,223,.65);text-decoration:none;font-size:.8rem;
+    letter-spacing:.12em;transition:color .3s;
+  }
+  .footer-grid a:hover{color:var(--gold)}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:2rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(246,239,223,.45);
+    flex-wrap:wrap;gap:1rem;
+  }
+
+  @media(max-width:900px){
+    .nav-links{display:none}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:rgba(6,38,30,.97);padding:2rem 6vw;gap:1.4rem;
+    }
+    .burger{display:block}
+    .welcome{grid-template-columns:1fr;gap:3rem}
+    .welcome img{height:420px}
+    .gallery{grid-template-columns:1fr}
+    .gallery figure:nth-child(2){margin-top:0}
+    .gallery img{height:380px}
+    .amenity-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="logo">Aurelia <span>Resort</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#welcome">About</a></li>
+    <li><a href="#gallery">Experiences</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Reserve</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <video autoplay muted loop playsinline poster="">
+    <source src="https://res.cloudinary.com/oregalqa/video/upload/v1795940412/IMG_0261.mov" type="video/quicktime">
+    <source src="https://res.cloudinary.com/oregalqa/video/upload/v1795940412/IMG_0261.mov" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <p class="eyebrow reveal">Est. 1987 &nbsp;·&nbsp; Private Island Sanctuary</p>
+    <h1>Where Luxury<br><em>Meets the Horizon</em></h1>
+    <p class="sub">A Private Retreat Beyond Time</p>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- WELCOME -->
+<section class="section welcome" id="welcome">
+  <div class="img-wrap reveal">
+    <img src="https://res.cloudinary.com/oregalqa/image/upload/v1795942037/IMG_1426.jpg" alt="Resort infinity pool overlooking the sea" loading="lazy">
+    <small>Infinities &amp; Light</small>
+  </div>
+  <div>
+    <span class="eyebrow reveal">Welcome</span>
+    <h2 class="reveal reveal-d1">An Unforgettable Escape, Carved by Nature</h2>
+    <p class="lead reveal reveal-d2">
+      Nestled along a secluded coastline where emerald waters meet powder-soft shores,
+      Aurelia Resort is a sanctuary of understated elegance. Every suite, every
+      pathway, every sunset is composed with intention — inviting you to exhale
+      and surrender to a slower, more beautiful rhythm of life.
+    </p>
+    <div class="rule reveal reveal-d3"></div>
+    <a href="#contact" class="btn reveal reveal-d3">Discover the Resort</a>
+  </div>
+</section>
+
+<!-- STORY / SCROLL IMAGES -->
+<section class="section story" id="gallery">
+  <div class="section-inner center">
+    <span class="eyebrow reveal">Our Story</span>
+    <h2 class="reveal reveal-d1">A Place Written in Light,<br>Salt &amp; Silence</h2>
+    <p class="lead reveal reveal-d2">
+      From sunrise rituals on the private deck to candlelit dinners beneath swaying palms,
+      every moment at Aurelia is a chapter in a story of pure indulgence.
+    </p>
+  </div>
+
+  <div class="gallery">
+    <figure class="reveal">
+      <span class="img-num">I.</span>
+      <img src="https://res.cloudinary.com/oregalqa/image/upload/v1795942037/IMG_1426.jpg" alt="Golden hour at the resort" loading="lazy">
+      <figcaption>Golden Hour Terrace</figcaption>
+    </figure>
+    <figure class="reveal reveal-d1">
+      <span class="img-num">II.</span>
+      <img src="https://res.cloudinary.com/oregalqa/image/upload/v1795942083/IMG_1429.jpg" alt="Resort interior with warm ambient light" loading="lazy">
+      <figcaption>Hearth &amp; Hospitality</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="section amenities" id="amenities">
+  <div class="center">
+    <span class="eyebrow reveal">Amenities</span>
+    <h2 class="reveal reveal-d1">Indulgence, Refined</h2>
+    <p class="lead reveal reveal-d2">A curated world of wellness, flavour and leisure — all within your private sanctuary.</p>
+    <div class="rule reveal reveal-d2"></div>
+  </div>
+  <div class="amenity-grid">
+    <div class="amenity reveal">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12c2-4 6-6 10-6s8 2 10 6c-2 4-6 6-10 6S4 16 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <h3>Private Beach</h3>
+      <p>A mile of untouched shoreline reserved solely for Aurelia guests.</p>
+    </div>
+    <div class="amenity reveal reveal-d1">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3c4 0 7 3 7 7 0 5-4 9-7 11-3-2-7-6-7-11 0-4 3-7 7-7z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      <h3>Wellness Spa</h3>
+      <p>Holistic rituals, thermal baths and Ayurvedic therapies.</p>
+    </div>
+    <div class="amenity reveal reveal-d2">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 10h16v10H4z"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M8 14h8"/></svg>
+      <h3>Fine Dining</h3>
+      <p>Seven restaurants and a beach club helmed by award-winning chefs.</p>
+    </div>
+    <div class="amenity reveal reveal-d3">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <h3>Concierge</h3>
+      <p>A dedicated host for every desire, from yacht charters to private chefs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote">
+  <blockquote class="reveal">
+    "The most beautiful place I have ever stayed. The staff anticipated every wish
+    before I knew I had one — it felt less like a hotel, and more like home."
+  </blockquote>
+  <cite class="reveal reveal-d1">— Condé Nast Traveller, Guest Review</cite>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h4>Aurelia Resort &amp; Spa</h4>
+      <p>A private island sanctuary of emerald waters, golden light and timeless grace. Where every sunrise feels personally composed for you.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#welcome">About Us</a></li>
+        <li><a href="#gallery">Experiences</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#contact">Reserve</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:stay@aureliaresort.com">stay@aureliaresort.com</a></li>
+        <li><a href="tel:+15550140000">+1 (555) 014-0000</a></li>
+        <li><a href="#">Private Island, Azure Coast</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <ul>
+        <li>Reservations — 24 / 7</li>
+        <li>Concierge — 24 / 7</li>
+        <li>Spa — 7 AM – 9 PM</li>
+        <li>Beach Club — Sunrise – Sunset</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Aurelia Resort &amp; Spa. All rights reserved.</span>
+    <span>Crafted with reverence for the extraordinary</span>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, {passive:true});
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    })
+  );
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Parallax on gallery images (subtle)
+  const galleryImgs = document.querySelectorAll('.gallery img');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    galleryImgs.forEach((img, i) => {
+      const speed = 0.04 + i * 0.02;
+      img.style.transform = `translateY(${(y * speed * -0.15).toFixed(1)}px)`;
+    });
+  }, {passive:true});
+</script>
+</body>
+</html>
