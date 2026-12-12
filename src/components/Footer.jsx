@@ -28,7 +28,6 @@ export default function Footer() {
           <Reveal><h4>Contact</h4></Reveal>
           <Reveal delay={0.1}>
             <ul>
-              <li><a href="mailto:stay@goldenpetal.com">stay@goldenpetal.com</a></li>
               <li><a href="tel:+918273889009">+91 82738 89009</a></li>
               <li><a href="#">Jolikote, Uttarakhand, India</a></li>
             </ul>

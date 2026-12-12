@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ROOMS } from '../data/rooms'
 import Reveal from './Reveal'
 
-const TIERS = ['All', 'Deluxe Room', 'Premium Suite', 'Royal Suite']
+const TIERS = ['All', 'Deluxe Room', 'Premium Room', 'Family Suite', 'Superior Suites']
 const WHATSAPP_URL =
   'https://wa.me/918273889009?text=' +
   encodeURIComponent('Hi Golden Petal Resort, I would like to know more about your rooms and suites.')

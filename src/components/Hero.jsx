@@ -10,9 +10,9 @@ export default function Hero() {
       <div className="hero-inner">
         <p className="eyebrow hero-anim hero-anim-1">Est. 1987 &nbsp;·&nbsp; Mountain Sanctuary, Jolikote</p>
         <h1 className="hero-anim hero-anim-2">
-          Where Luxury
+          Relax
           <br />
-          <em>Meets the Horizon</em>
+          <em>Rejuvenate, Remember</em>
         </h1>
         <p className="sub hero-anim hero-anim-3">A Private Retreat Beyond Time</p>
       </div>

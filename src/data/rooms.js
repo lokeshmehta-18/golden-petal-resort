@@ -9,7 +9,7 @@ export const ROOMS = [
   {
     id: '101',
     name: 'The Golden Orchid',
-    tier: 'Deluxe Room',
+    tier: 'Family Suite',
     guests: '2 Guests',
     size: '52 m²',
     price: '₹18,500',
@@ -23,7 +23,7 @@ export const ROOMS = [
   {
     id: '102',
     name: 'The Royal Petal',
-    tier: 'Deluxe Room',
+    tier: 'Superior Suites',
     guests: '2 Guests',
     size: '55 m²',
     price: '₹19,900',
@@ -37,7 +37,7 @@ export const ROOMS = [
   {
     id: '103',
     name: 'The Silk Blossom',
-    tier: 'Deluxe Room',
+    tier: 'Superior Suites',
     guests: '3 Guests',
     size: '58 m²',
     price: '₹21,400',
@@ -51,7 +51,7 @@ export const ROOMS = [
   {
     id: '201',
     name: 'The Emerald Vista',
-    tier: 'Premium Suite',
+    tier: 'Deluxe Room',
     guests: '3 Guests',
     size: '68 m²',
     price: '₹28,900',
@@ -65,7 +65,7 @@ export const ROOMS = [
   {
     id: '202',
     name: 'The Amethyst Hour',
-    tier: 'Premium Suite',
+    tier: 'Deluxe Room',
     guests: '3 Guests',
     size: '66 m²',
     price: '₹28,900',
@@ -79,7 +79,7 @@ export const ROOMS = [
   {
     id: '203',
     name: 'The Celadon Dream',
-    tier: 'Premium Suite',
+    tier: 'Deluxe Room',
     guests: '4 Guests',
     size: '72 m²',
     price: '₹31,500',
@@ -93,7 +93,7 @@ export const ROOMS = [
   {
     id: '204',
     name: 'The Rose Quartz',
-    tier: 'Premium Suite',
+    tier: 'Deluxe Room',
     guests: '3 Guests',
     size: '69 m²',
     price: '₹30,200',
@@ -107,7 +107,7 @@ export const ROOMS = [
   {
     id: '205',
     name: 'The Ivory Crescent',
-    tier: 'Premium Suite',
+    tier: 'Deluxe Room',
     guests: '3 Guests',
     size: '70 m²',
     price: '₹31,500',
@@ -121,7 +121,7 @@ export const ROOMS = [
   {
     id: '301',
     name: 'The Gilded Sanctuary',
-    tier: 'Royal Suite',
+    tier: 'Premium Room',
     guests: '4 Guests',
     size: '94 m²',
     price: '₹48,000',
@@ -135,7 +135,7 @@ export const ROOMS = [
   {
     id: '302',
     name: 'The Saffron Regent',
-    tier: 'Royal Suite',
+    tier: 'Premium Room',
     guests: '4 Guests',
     size: '96 m²',
     price: '₹52,000',
@@ -149,7 +149,7 @@ export const ROOMS = [
   {
     id: '303',
     name: 'The Imperial Petal',
-    tier: 'Royal Suite',
+    tier: 'Premium Room',
     guests: '4 Guests',
     size: '110 m²',
     price: '₹68,000',
