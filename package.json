@@ -8,8 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node build.js",
-    "preview": "vite preview"
+    "build": "vite build",
+    "preview": "vite preview",
+    "postinstall": "chmod +x node_modules/.bin/vite || true"
   },
   "dependencies": {
     "react": "^18.3.1",
